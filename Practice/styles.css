@@ -1,0 +1,246 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'oswald';
+    background-image: linear-gradient(to bottom right, rgb(37, 37, 37), rgba(0, 0, 0, 0.904));
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    }
+header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   position: fixed;
+   top:0;
+    left: 0px;   /* Space from left */
+    right: 0px;
+    z-index: 1000;
+    height: 80px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.527);
+    background: rgb(26, 25, 25);
+   
+   
+    
+}
+header h1{
+   margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.986);
+    color: #ffffff;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+   
+   
+
+    margin-top: 120px;
+}
+
+main h2{
+    font-size: 2rem;
+    letter-spacing: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.986);
+    color: #ffffff;
+}
+
+#agent-cards{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;       /* allows wrapping to next row on small screens */
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+ .agent-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 260px;          
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.45);
+    color: #fff;
+    overflow: hidden;
+}
+
+.agent-info:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.65);
+    cursor: pointer;
+    
+}
+
+.image-box{
+    position: relative;
+    margin-bottom: 10px;
+    min-height: 160px;             /* keep space even if image missing */
+    background: linear-gradient(180deg,#1a1a1a,#2a2a2a); /* visible fallback */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 6px;
+}
+.agent-image{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;             /* cover the box */
+    border-radius: 6px;
+}
+
+.agent-name{
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    background: rgba(255, 255, 0, 0.85);
+    border-radius: 4px;
+    text-align: center;
+    width: calc(100% - 20px); /* optional: keeps label within image edges */
+} 
+.agent-name h2{
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ffffff; /* choose #fff or #000 for contrast against the background */
+}
+.agent-faction{
+    width: 100%;
+    text-align: center;
+    margin: 8px 0 6px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff; /* adjust color as needed */
+}
+
+/* Modal styles */
+#agent-modal.hidden { display: none; }
+#agent-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+#agent-modal .modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+}
+#agent-modal .modal-window {
+  position: relative;
+  background: #121212;
+  color: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  z-index: 1;
+  width: 92%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+#agent-modal .modal-window::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+#agent-modal .modal-close {
+  display: none; /* hide the X button */
+}
+.modal-image {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 12px;
+}
+.modal-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.modal-badge {
+  background: rgba(255,255,255,0.04);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+/* keep space when image missing and center the name */
+.image-box.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px; /* same as .image-box */
+  background: linear-gradient(180deg,#1a1a1a,#2a2a2a);
+}
+
+.image-box.no-image .agent-name {
+  position: static;      /* remove absolute positioning */
+  transform: none;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(255, 255, 0, 0.85);
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* faction section + grid row */
+.faction-section {
+  width: 100%;
+  margin-bottom: 28px;
+}
+.faction-title {
+  text-align: center;
+  color: #ffffff;
+  margin: 0 0 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+.faction-row {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* make cards stretch to grid cell */
+.faction-row .agent-info {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* responsive: fewer columns on small screens */
+@media (max-width: 900px) {
+  .faction-row { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+@media (max-width: 480px) {
+  .faction-row { grid-template-columns: repeat(1, minmax(0,1fr)) !important; }
+}
